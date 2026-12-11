@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.5 (2026-12-11)
+- Launch `agy` with `--dangerously-skip-permissions` by default in `launch-mybrain.sh` (set `AGY_SKIP_PERMISSIONS=0` to disable).
+
 ## v1.0.4 (2026-12-11)
 - Add `launch-mybrain.sh` and `make-desktop-launcher.sh` to generate `~/Desktop/Antigravity.app` locally via `osacompile`.
 - Expand PATH lookup (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `~/.antigravity-ide/antigravity-ide/bin`) so desktop GUI launches find `agy` reliably.

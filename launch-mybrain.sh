@@ -21,8 +21,13 @@ if [ -z "${AGY_BIN}" ]; then
   done
 fi
 
+AGY_FLAGS=""
+if [ "${AGY_SKIP_PERMISSIONS:-1}" != "0" ]; then
+  AGY_FLAGS="--dangerously-skip-permissions"
+fi
+
 if [ -n "${AGY_BIN}" ]; then
-  LAUNCH_CMD="export PATH=\"${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:${HOME}/.antigravity-ide/antigravity-ide/bin:\$PATH\"; cd '${TARGET_DIR}' && exec '${AGY_BIN}'"
+  LAUNCH_CMD="export PATH=\"${HOME}/.local/bin:/opt/homebrew/bin:/usr/local/bin:${HOME}/.antigravity-ide/antigravity-ide/bin:\$PATH\"; cd '${TARGET_DIR}' && exec '${AGY_BIN}' ${AGY_FLAGS}"
 else
   LAUNCH_CMD="cd '${TARGET_DIR}'; echo '尚未偵測到 agy 指令，請先確認 Antigravity CLI 已安裝。'; exec \"\${SHELL:-/bin/zsh}\""
 fi
@@ -50,14 +55,15 @@ if [ -n "${CMUX_BIN}" ] && [ -x "${CMUX_BIN}" ]; then
 fi
 
 # Fallback to Terminal.app if cmux is not installed
-osascript - "${TARGET_DIR}" "${AGY_BIN}" <<'APPLESCRIPT'
+osascript - "${TARGET_DIR}" "${AGY_BIN}" "${AGY_FLAGS}" <<'APPLESCRIPT'
 on run argv
   set targetDir to item 1 of argv
   set agyBin to item 2 of argv
+  set agyFlags to item 3 of argv
   tell application "Terminal"
     activate
     if agyBin is not "" then
-      do script "cd " & quoted form of targetDir & " && exec " & quoted form of agyBin
+      do script "cd " & quoted form of targetDir & " && exec " & quoted form of agyBin & " " & agyFlags
     else
       do script "cd " & quoted form of targetDir & " && echo '尚未偵測到 agy 指令'"
     end if
