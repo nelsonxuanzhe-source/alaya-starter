@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.4 (2026-12-11)
+- Add `launch-mybrain.sh` and `make-desktop-launcher.sh` to generate `~/Desktop/Antigravity.app` locally via `osacompile`.
+- Expand PATH lookup (`~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin`, `~/.antigravity-ide/antigravity-ide/bin`) so desktop GUI launches find `agy` reliably.
+- Prompt to create Desktop `Antigravity.app` automatically during `install.sh`.
+
 ## v1.0.3 (2026-12-11)
 - Update `README.md` with recommended cmux installation guide (`https://cmux.com`) and linked cockpit workflows.
 - Add optional `~/MyBrain/開啟工作台.command` cmux launcher when creating `~/MyBrain`.

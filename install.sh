@@ -109,58 +109,10 @@ echo "已啟用背景自動更新（每次登入與每 4 小時自動同步）�
 echo "目前安裝版本：v${VERSION} (${SHORT_REV})"
 
 echo ""
-echo "是否同時在家目錄建立輕量個人筆記資料夾 ~/MyBrain/{inbox,notes,plans}？"
+echo "是否同時建立個人筆記資料夾 ~/MyBrain 與桌面一鍵啟動 App (Desktop/Antigravity.app)？"
 read -r -p "直接按 Enter 立即建立，輸入 n 略過 [Y/n]: " create_brain
 if [[ ! "${create_brain:-Y}" =~ ^[Nn]$ ]]; then
-  mkdir -p "${HOME}/MyBrain/inbox" "${HOME}/MyBrain/notes" "${HOME}/MyBrain/plans"
-  cat > "${HOME}/MyBrain/開啟工作台.command" <<'LAUNCHER'
-#!/usr/bin/env bash
-set -euo pipefail
-
-CMUX_BIN="/Applications/cmux.app/Contents/Resources/bin/cmux"
-TARGET_DIR="${HOME}/MyBrain"
-AGY_BIN="$(command -v agy 2>/dev/null || true)"
-if [ -z "${AGY_BIN}" ] && [ -x "${HOME}/.local/bin/agy" ]; then
-  AGY_BIN="${HOME}/.local/bin/agy"
-fi
-
-if [ -x "${CMUX_BIN}" ]; then
-  if ! "${CMUX_BIN}" ping >/dev/null 2>&1; then
-    open -a "/Applications/cmux.app"
-    for _ in $(seq 1 50); do
-      if "${CMUX_BIN}" ping >/dev/null 2>&1; then
-        break
-      fi
-      sleep 0.2
-    done
-  else
-    open -a "/Applications/cmux.app"
-  fi
-
-  if "${CMUX_BIN}" ping >/dev/null 2>&1; then
-    CMD="exec \"\${SHELL:-/bin/zsh}\""
-    if [ -n "${AGY_BIN}" ]; then
-      CMD="exec '${AGY_BIN}'"
-    fi
-    if ! "${CMUX_BIN}" workspace create --name "MyBrain" --cwd "${TARGET_DIR}" --command "${CMD}" --focus true >/dev/null 2>&1; then
-      "${CMUX_BIN}" new-window >/dev/null 2>&1 || true
-      "${CMUX_BIN}" workspace create --name "MyBrain" --cwd "${TARGET_DIR}" --command "${CMD}" --focus true >/dev/null 2>&1 || true
-    fi
-    if [ "${TERM_PROGRAM:-}" = "Apple_Terminal" ]; then
-      osascript -e 'tell application "Terminal" to close first window' &>/dev/null &
-    fi
-    exit 0
-  fi
-fi
-
-cd "${TARGET_DIR}"
-if [ -n "${AGY_BIN}" ]; then
-  exec "${AGY_BIN}"
-fi
-exec "${SHELL:-/bin/zsh}"
-LAUNCHER
-  chmod +x "${HOME}/MyBrain/開啟工作台.command"
-  echo "已建立：${HOME}/MyBrain/{inbox,notes,plans}（含 cmux 一鍵啟動檔 開啟工作台.command）"
+  "${TARGET_DIR}/make-desktop-launcher.sh"
 fi
 
 if [ ! -d "/Applications/cmux.app" ]; then

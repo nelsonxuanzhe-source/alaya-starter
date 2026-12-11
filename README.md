@@ -4,6 +4,7 @@
 1. 通用行為規範（`rules/AGENTS.md`）：結論先行、紅隊檢視、未驗證熔斷、永久檔前反問、不傾倒廢話省 Token。
 2. `cmux-cockpit` 技能：在 cmux 內使用內嵌瀏覽器、Markdown 即時預覽、分屏監看與進度通知。
 3. `memory-flow` 技能：輕量的三資料夾記憶流（`inbox/` -> `notes/` -> `plans/`）。
+4. 桌面一鍵啟動 App（`~/Desktop/Antigravity.app`）：雙擊直接喚醒 cmux 並開啟 `MyBrain` 工作區啟動 `agy`。
 
 ---
 
@@ -20,7 +21,7 @@
 
 ### 方法 A：雙擊單檔安裝器（最簡單）
 1. 雙擊收到的 `安裝 ALAYA 外掛.command`（若由 LINE 下載，請先解壓 `.zip`；首次開啟若遇 macOS 安全性提示，對檔案按右鍵選「打開」一次即可）。
-2. 依畫面提示按 Enter，會自動建立 `~/MyBrain/{inbox,notes,plans}` 與 `開啟工作台.command`。
+2. 依畫面提示按 Enter，會自動建立 `~/MyBrain/{inbox,notes,plans}` 與桌面 **`Antigravity.app`**。
 
 ### 方法 B：終端機一行指令安裝
 打開 Mac `cmux` 或「終端機」，貼上執行：
@@ -29,15 +30,18 @@
 git clone https://github.com/nelsonxuanzhe-source/alaya-starter.git /tmp/alaya-starter && /tmp/alaya-starter/install.sh && rm -rf /tmp/alaya-starter
 ```
 
-安裝完成後會自動達成：
-1. 安裝外掛至 `~/.gemini/config/plugins/alaya-starter`，任何工作目錄開 Antigravity 都會自動生效。
-2. 啟用 Mac 背景自動同步（每次登入與每 4 小時自動 `git pull --ff-only`；若有拉到新版且已開啟 cmux，會送出更新通知）。
+### 已安裝舊版的人：一鍵補建桌面 `Antigravity.app`
+打開 `cmux` 或「終端機」貼上這行即可：
+
+```bash
+~/.gemini/config/plugins/alaya-starter/sync.sh && ~/.gemini/config/plugins/alaya-starter/make-desktop-launcher.sh
+```
 
 ---
 
 ## 三、日常怎麼開始用（推薦 cmux 聯動用法）
 
-- **快速開工**：雙擊 `~/MyBrain/開啟工作台.command`（可拖一份替身到桌面），會自動在 `cmux` 開出 `MyBrain` 工作區並啟動 `agy`。
+- **快速開工**：直接雙擊桌面的 **`Antigravity.app`**，就會自動打開 `cmux` 進入 `MyBrain` 工作區並啟動 `agy`。
 - **常用聯動指令範例**（在對話中直接這樣說即可）：
   - 「把剛整理好的筆記用 cmux 預覽開在右邊給我看」
   - 「在右邊開內嵌瀏覽器檢查這個網址（或本地網頁）」
