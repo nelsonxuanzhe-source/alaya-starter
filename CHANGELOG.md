@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.7 (2026-12-11)
+- Add pre-compaction / session wrap-up workflow to `skills/memory-flow/SKILL.md` so key decisions are distilled and saved before `/compact` or switching chats.
+
 ## v1.0.6 (2026-12-11)
 - Add macOS native Notification Center fallback (`osascript display notification`) in `sync.sh` when `cmux` is not running.
 
