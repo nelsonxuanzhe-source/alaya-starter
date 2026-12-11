@@ -7,27 +7,32 @@
 
 ---
 
-## 一、發佈者（第一次推上 GitHub）
+## 一、使用者安裝方式（Mac，任選一種）
+
+### 方法 A：雙擊單檔安裝器（最簡單）
+直接雙擊收到的 `安裝 ALAYA 外掛.command`（若系統詢問是否允許執行，右鍵「打開」即可），依畫面提示操作即完成安裝。
+
+### 方法 B：終端機一行指令安裝
+打開 Mac「終端機」或 `cmux`，貼上執行：
 
 ```bash
-cd ~/Desktop/"ALAYA 分享"/alaya-starter
-git remote add origin https://github.com/<你的帳號>/alaya-starter.git
-git push -u origin main
+git clone https://github.com/nelsonxuanzhe-source/alaya-starter.git /tmp/alaya-starter && /tmp/alaya-starter/install.sh && rm -rf /tmp/alaya-starter
 ```
+
+安裝完成後會自動達成：
+1. 安裝外掛至 `~/.gemini/config/plugins/alaya-starter`，任何工作目錄開 Antigravity 都會自動生效。
+2. 啟用 Mac 背景自動同步（每次登入與每 4 小時自動 `git pull --ff-only`；若有拉到新版且已開啟 cmux，會送出更新通知）。
 
 ---
 
-## 二、使用者（姐夫的 Mac 一鍵安裝與自動更新）
+## 二、如何查看目前版本與手動更新
 
-打開「終端機」或 `cmux`，貼上以下指令（把 `<你的帳號>` 換成真實 GitHub 帳號）：
-
-```bash
-git clone https://github.com/<你的帳號>/alaya-starter.git /tmp/alaya-starter && /tmp/alaya-starter/install.sh --repo https://github.com/<你的帳號>/alaya-starter.git && rm -rf /tmp/alaya-starter
-```
-
-安裝完成後會自動達成兩件事：
-1. 安裝外掛至 `~/.gemini/config/plugins/alaya-starter`，所有資料夾開啟 Antigravity 都會自動生效。
-2. 建立 Mac 背景自動同步（每次開機登入與每 4 小時自動 `git pull --ff-only`）。以後只要原作者推送更新，你這邊就會自動同步到最新版。
+- 查看 Antigravity 載入的外掛版號：
+  `agy plugin list`
+- 查看本機同步到的版本紀錄：
+  `git -C ~/.gemini/config/plugins/alaya-starter log -1 --oneline`
+- 手動立即檢查更新：
+  `~/.gemini/config/plugins/alaya-starter/sync.sh`
 
 ---
 
