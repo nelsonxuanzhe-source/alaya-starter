@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.3 (2026-12-11)
+- Update `README.md` with recommended cmux installation guide (`https://cmux.com`) and linked cockpit workflows.
+- Add optional `~/MyBrain/開啟工作台.command` cmux launcher when creating `~/MyBrain`.
+
 ## v1.0.2 (2026-12-11)
 - Fix `xcode-select -p` check in `install.sh` and `.command` installer so macOS `/usr/bin/git` stub does not fool the git check.
 - Guard `clear || true` against non-interactive shells under `set -euo pipefail`.

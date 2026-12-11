@@ -7,13 +7,23 @@
 
 ---
 
-## 一、使用者安裝方式（Mac，任選一種）
+## 一、安裝前準備（建議一次裝齊完整體驗）
+
+1. **安裝 Google Antigravity**：確保桌面端或 `agy` CLI 已可正常啟動。
+2. **強烈建議安裝免費版 cmux（Mac 本地版完全免費）**：
+   - 官方下載：https://cmux.com（安裝後將 `cmux.app` 拖進「應用程式」資料夾即可，無需付費方案）。
+   - **為什麼推薦裝 cmux**：可解鎖外掛內的聯動能力——請 Agent 整理筆記時在右側即時開 Markdown 預覽、左邊對話右邊嵌網頁檢查、多工作區分流，以及每次外掛自動同步新版時收到系統通知。
+
+---
+
+## 二、安裝方式（Mac，任選一種）
 
 ### 方法 A：雙擊單檔安裝器（最簡單）
-直接雙擊收到的 `安裝 ALAYA 外掛.command`（若系統詢問是否允許執行，右鍵「打開」即可），依畫面提示操作即完成安裝。
+1. 雙擊收到的 `安裝 ALAYA 外掛.command`（若由 LINE 下載，請先解壓 `.zip`；首次開啟若遇 macOS 安全性提示，對檔案按右鍵選「打開」一次即可）。
+2. 依畫面提示按 Enter，會自動建立 `~/MyBrain/{inbox,notes,plans}` 與 `開啟工作台.command`。
 
 ### 方法 B：終端機一行指令安裝
-打開 Mac「終端機」或 `cmux`，貼上執行：
+打開 Mac `cmux` 或「終端機」，貼上執行：
 
 ```bash
 git clone https://github.com/nelsonxuanzhe-source/alaya-starter.git /tmp/alaya-starter && /tmp/alaya-starter/install.sh && rm -rf /tmp/alaya-starter
@@ -25,7 +35,17 @@ git clone https://github.com/nelsonxuanzhe-source/alaya-starter.git /tmp/alaya-s
 
 ---
 
-## 二、如何查看目前版本與手動更新
+## 三、日常怎麼開始用（推薦 cmux 聯動用法）
+
+- **快速開工**：雙擊 `~/MyBrain/開啟工作台.command`（可拖一份替身到桌面），會自動在 `cmux` 開出 `MyBrain` 工作區並啟動 `agy`。
+- **常用聯動指令範例**（在對話中直接這樣說即可）：
+  - 「把剛整理好的筆記用 cmux 預覽開在右邊給我看」
+  - 「在右邊開內嵌瀏覽器檢查這個網址（或本地網頁）」
+  - 「幫我把 `~/MyBrain/inbox/` 裡的草稿分類整理進 `notes/` 與 `plans/`」
+
+---
+
+## 四、如何查看目前版本與手動更新
 
 - 查看 Antigravity 載入的外掛版號：
   `agy plugin list`
@@ -36,7 +56,7 @@ git clone https://github.com/nelsonxuanzhe-source/alaya-starter.git /tmp/alaya-s
 
 ---
 
-## 三、移除方式
+## 五、移除方式
 
 ```bash
 ~/.gemini/config/plugins/alaya-starter/install.sh --uninstall
