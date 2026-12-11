@@ -59,8 +59,9 @@ fi
 
 mkdir -p "${PLUGINS_DIR}"
 
-if ! command -v git >/dev/null 2>&1; then
-  echo "錯誤：找不到 git，請先安裝 Xcode Command Line Tools (xcode-select --install)。"
+if ! xcode-select -p >/dev/null 2>&1 || ! git --version >/dev/null 2>&1; then
+  echo "錯誤：尚未安裝完整的 git 命令列工具（macOS 需要 Xcode Command Line Tools）。"
+  echo "請先執行 xcode-select --install 並完成安裝後再試一次。"
   exit 1
 fi
 
@@ -109,10 +110,15 @@ echo "目前安裝版本：v${VERSION} (${SHORT_REV})"
 
 echo ""
 echo "是否同時在家目錄建立輕量個人筆記資料夾 ~/MyBrain/{inbox,notes,plans}？"
-read -r -p "輸入 y 建立，直接按 Enter 略過 [y/N]: " create_brain
-if [[ "${create_brain:-}" =~ ^[Yy]$ ]]; then
+read -r -p "直接按 Enter 立即建立，輸入 n 略過 [Y/n]: " create_brain
+if [[ ! "${create_brain:-Y}" =~ ^[Nn]$ ]]; then
   mkdir -p "${HOME}/MyBrain/inbox" "${HOME}/MyBrain/notes" "${HOME}/MyBrain/plans"
   echo "已建立：${HOME}/MyBrain/{inbox,notes,plans}"
+fi
+
+if [ ! -d "/Applications/cmux.app" ]; then
+  echo ""
+  echo "提示：尚未偵測到 /Applications/cmux.app；通用規範與記憶流皆可正常運作，日後安裝 cmux 後即可直接啟用分屏與通知功能。"
 fi
 
 echo ""
